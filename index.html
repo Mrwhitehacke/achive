@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to GoalVerse</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.5em;
+    }
+    #quote {
+      font-size: 1.2em;
+      margin: 20px auto;
+      max-width: 600px;
+      font-style: italic;
+    }
+    .enter-button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1em;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .enter-button:hover {
+      background-color: #e85c50;
+    }
+    .mood-slider {
+      margin-top: 30px;
+    }
+    label {
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌌 Welcome to GoalVerse</h1>
+  <p id="quote">Loading your motivational quote...</p>
+
+  <div class="mood-slider">
+    <label for="mood">How are you feeling today?</label><br/>
+    <input type="range" id="mood" name="mood" min="0" max="100" />
+  </div>
+
+  <button class="enter-button" onclick="window.location.href='profile.html'">Enter</button>
+
+  <script>
+    fetch("https://zenquotes.io/api/random")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("quote").innerText = `"${data[0].q}" — ${data[0].a}`;
+      })
+      .catch(() => {
+        document.getElementById("quote").innerText = "“Believe you can and you're halfway there.” — Theodore Roosevelt";
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Progress</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at center, #1c1c1c, #2c3e50);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.2em;
+    }
+    .growth-stage {
+      margin: 30px auto;
+      width: 200px;
+      height: 200px;
+    }
+    .growth-stage img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+    #progressText {
+      font-size: 1.2em;
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #00bcd4;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0097a7;
+    }
+  </style>
+</head>
+<body>
+  <h2>🌱 Your Goal Growth</h2>
+  <ul id="goalList"></ul>
+
+  <div class="growth-stage">
+    <img id="growthImage" src="" alt="Growth Stage" />
+  </div>
+  <p id="progressText">Progress: 0%</p>
+
+  <button onclick="window.location.href='celebrate.html'">Celebrate</button>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("userGoals")) || {};
+    const goals = data.goals || [];
+    const targetDate = new Date(data.targetDate);
+    const today = new Date();
+    const goalList = document.getElementById("goalList");
+    const progressText = document.getElementById("progressText");
+    const growthImage = document.getElementById("growthImage");
+
+    goals.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = "✅ " + item.goal;
+      goalList.appendChild(li);
+    });
+
+    // Calculate progress based on days
+    const totalDays = Math.ceil((targetDate - new Date(goals[0]?.selectedAt)) / (1000 * 60 * 60 * 24));
+    const daysPassed = Math.ceil((today - new Date(goals[0]?.selectedAt)) / (1000 * 60 * 60 * 24));
+    const progressPercent = Math.min(100, Math.floor((daysPassed / totalDays) * 100));
+
+    progressText.textContent = `Progress: ${progressPercent}% (${daysPassed} of ${totalDays} days)`;
+
+    // Choose image based on progress
+    let imageSrc = "";
+    if (progressPercent <= 25) {
+      imageSrc = "images/seed.png";       // Seed in pot
+    } else if (progressPercent <= 50) {
+      imageSrc = "images/sprout.png";     // Sprout
+    } else if (progressPercent <= 75) {
+      imageSrc = "images/plant.png";      // Plant
+    } else {
+      imageSrc = "images/tree.png";       // Tree
+    }
+
+    growthImage.src = imageSrc;
+  </script>
+</body>
+</html>
